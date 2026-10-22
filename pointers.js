@@ -25,7 +25,10 @@ Hooks.once("socketlib.ready", () => {
    }
    let $pointer = $(`#${userId}-talk-bubble`);
    if (!show) {
-    if (game.user.id!=userId) canvas.controls._cursors[userId].alpha = 1;
+    if (game.user.id!=userId) {
+     if (!!canvas.controls._cursors) canvas.controls._cursors[userId].alpha = 1;
+     else canvas.controls.getCursorForUser(userId).alpha = 1;
+    }
     return $pointer.remove();
    }
    if ($pointer.length) return $pointer.css({top: `${top}px`, left: `${left}px`})
@@ -34,7 +37,10 @@ Hooks.once("socketlib.ready", () => {
     <span class="talk-icon" style="font-size: ${size}px; color:${user.color}; ${game.settings.get('pointers', 'css')}">${icon}</span>
     </div>`);
     
-    if (game.user.id!=userId) canvas.controls._cursors[userId].alpha = 0;
+    if (game.user.id!=userId) {
+     if (!!canvas.controls._cursors) canvas.controls._cursors[userId].alpha = 0;
+     else canvas.controls.getCursorForUser(userId).alpha = 0;
+    }
     return  $(`#hud`).append($pointer);
   }
     //#hud {pointer-events: all !important;}
@@ -68,6 +74,7 @@ Hooks.once("socketlib.ready", () => {
 });
 
 Hooks.on('renderSettingsConfig', (app, html)=>{
+ if (html.nodeName) html = $(html)
  let faLink = $(`<a href="https://fontawesome.com/search?o=r&m=free" target="_blank">Find Icons</a>`);
  html.find('section[data-tab=pointers] p.notes:contains("HTML")').append(faLink)
 });
