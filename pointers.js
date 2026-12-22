@@ -51,12 +51,12 @@ Hooks.once("socketlib.ready", () => {
   pointerSocket.register("point", point);
   pointerSocket.emit = function(show, icon, quadrant) {
    if (!show) {
-    $(`#${game.settings.get('pointers', 'element')}`).off('mousemove').css({cursor: 'unset'})
+    $(`#hud`).off('mousemove').css({cursor: 'unset'})//${game.settings.get('pointers', 'element')}
     return pointerSocket.executeForEveryone(point, game.user.id, false);
    }
    pointerSocket.icon = icon;
    
-   $(`#${game.settings.get('pointers', 'element')}`).on('mousemove', function(e){
+   $(`#hud`).on('mousemove', function(e){//${game.settings.get('pointers', 'element')}
 
     let position 
      if (game.release?.generation>=12) {
