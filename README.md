@@ -1,5 +1,7 @@
 # pointers
 Use hotkeys to show icons at your cursor
+1.1.2 
+  - fixed it not working because I removed a setting
 
 1.1.1
   - pointer events on hud only applies to the sender to prevent others from being unable to pan with mouse
