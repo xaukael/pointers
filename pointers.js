@@ -35,7 +35,7 @@ Hooks.once("socketlib.ready", () => {
     return $pointer.remove();
    }
    if ($pointer.length) return $pointer.css({top: `${top}px`, left: `${left}px`})
-   $pointer = $(`<div id="${userId}-talk-bubble" style="pointer-events:all; position: absolute; background: rgba(10,10,10,.5); top: ${top}px; left: ${left}px; display:block !important;">
+   $pointer = $(`<div id="${userId}-talk-bubble" style="pointer-events:all; position: absolute; top: ${top}px; left: ${left}px; display:block !important;">
     ${game.settings.get('pointers', 'element')=='hud'?'<style>#hud{/*pointer-events:all;*/}</style>':''}
     <span class="talk-icon" style="font-size: ${size}px; color:${user.color}; ${game.settings.get('pointers', 'css')}">${icon}</span>
     </div>`);
