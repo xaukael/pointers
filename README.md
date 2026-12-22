@@ -1,11 +1,18 @@
 # pointers
 Use hotkeys to show icons at your cursor
 
+1.1.1
+  - pointer events on hud only applies to the sender to prevent others from being unable to pan with mouse
+  - can no longer pan while pointing
+  - removed option to not have the mouse event on hud
+
 1.1.0
   - fixed others not being able to pan while pointer is showing
   - in hud mode, left click pings and right click pull-pings
+
 1.0.0
   - v14
+
 0.0.5
   - fixed conflicting CSS with more than one pointer active
 
