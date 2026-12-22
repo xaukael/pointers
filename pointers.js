@@ -36,9 +36,9 @@ Hooks.once("socketlib.ready", () => {
    }
    if ($pointer.length) return $pointer.css({top: `${top}px`, left: `${left}px`})
    $pointer = $(`<div id="${userId}-talk-bubble" style="pointer-events:all; position: absolute; top: ${top}px; left: ${left}px; display:block !important;">
-    ${game.settings.get('pointers', 'element')=='hud'?'<style>#hud{/*pointer-events:all;*/}</style>':''}
+    ${game.user.id==userId?'<style>#hud{pointer-events:all;}</style>':''}
     <span class="talk-icon" style="font-size: ${size}px; color:${user.color}; ${game.settings.get('pointers', 'css')}">${icon}</span>
-    </div>`);
+    </div>`);//game.settings.get('pointers', 'element')=='hud'&&
     $pointer.click(function(){canvas.ping(canvas.mousePosition,{pull:false})});
     $pointer.contextmenu(function(){canvas.ping(canvas.mousePosition,{pull:true})});
     if (game.user.id!=userId) {
@@ -171,7 +171,8 @@ Hooks.once('init', () => {
     default: "1",
     config: true  
  });
- 
+
+ /*
  game.settings.register('pointers', 'element', {
     name: `Mouse Move Event Element`,
     hint: `Where the mouse events originate. Choosing board will allow interraction with the canvas, but has trouble with the cursor reappearing. Choosing hud will prevent the cursor reappearing, but does not allow for interraction with the canvas while pointing. It does allow pinging by left clicking and pull-pinging by right clicking.`,
@@ -181,6 +182,7 @@ Hooks.once('init', () => {
     default: `board`,
     config: true  
  });
+ */
  game.keybindings.register("pointers", "showArrow", {
      name: "Arrow",
      hint: "Show Arrow at cursor",
